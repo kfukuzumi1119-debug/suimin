@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3965836277553422">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3965836277553422" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>寝た時刻・起きた時刻を記録して平均睡眠時間がわかる｜今夜は何時に寝る？｜睡眠ログ</title>
+<meta name="description" content="「今から寝る」「起きた」をタップするだけで睡眠を記録。直近1週間の平均睡眠時間・寝る時刻・起きる時刻・睡眠負債と、起きたい時刻から逆算した「今夜は何時までに寝るか」がわかります。アプリ不要・無料、データはこの端末の中だけ。">
+<meta property="og:title" content="睡眠ログ｜週の平均と今夜の寝る時刻の目安">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1e2a4a">
+<link rel="canonical" href="https://suimin.hibitool.com/">
+<meta property="og:url" content="https://suimin.hibitool.com/">
+<meta property="og:image" content="https://suimin.hibitool.com/og-image.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="睡眠ログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f5;--paper:#fff;--ink:#1b2235;--sub:#5d6478;--line:#d6dae4;--navy:#1e2a4a;--moon:#e2b93b;--ok:#2f8a63;--ng:#c0503a;--bar:#5a6fb0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
+header.top svg{width:36px;height:36px;flex:none}
+header.top h1{margin:0;font-size:20px;font-weight:900;letter-spacing:.04em;margin-right:auto}
+header.top .d{font-size:14px;opacity:.9}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit;font-size:16px;color:var(--ink)}
+.btn{border:1px solid #b3bacb;background:#fff;color:var(--ink);padding:6px 12px;border-radius:4px;font-size:14px}
+.btn.sm{padding:3px 10px;font-size:13px}
+.btn.link{border:0;background:none;color:var(--sub);text-decoration:underline;padding:2px 4px;font-size:13px}
+.lead{font-size:14px;color:var(--sub);margin:14px 0 0}
+.tap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tap button{border:0;border-radius:6px;padding:20px 10px;font-size:22px;font-weight:900;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.tap button small{font-size:13px;font-weight:500;opacity:.9}
+.tap .bed{background:var(--navy)}
+.tap .wake{background:#d98a2b}
+.tap button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.tap button.dim{opacity:.55}
+.status{margin-top:10px;font-size:14px;text-align:center;color:var(--sub);min-height:1.4em}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin-top:16px}
+h2{font-size:17px;margin:0 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2 small{font-size:12px;color:var(--sub);font-weight:500}
+.tonight{background:var(--navy);color:#fff;border:0}
+.tonight .big{font-size:40px;font-weight:900;color:var(--moon);line-height:1.15}
+.tonight p{margin:4px 0 0;font-size:14px;opacity:.92}
+.tonight .row{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px}
+.tonight select,.tonight input{background:#2c3a60;color:#fff;border:1px solid #4a5a86;border-radius:4px;padding:4px 6px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.stats div{padding:10px 6px;text-align:center;font-size:12px;color:var(--sub)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:22px;color:var(--ink);line-height:1.3}
+.stats b.ng{color:var(--ng)} .stats b.ok{color:var(--ok)}
+@media (max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+.note{font-size:13px;color:var(--sub);margin:8px 0 0}
+.tl svg{width:100%;height:auto;display:block}
+.log{width:100%;border-collapse:collapse;font-size:14px}
+.log th{font-size:12px;color:var(--sub);font-weight:500;text-align:left;padding:4px}
+.log td{border-top:1px solid var(--line);padding:5px 4px}
+.log input[type=time]{padding:3px 4px;border:1px solid #c7cddb;border-radius:3px;font-size:15px;width:7em;background:#fff}
+.log .dur{font-weight:700}
+.form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
+.form input{padding:5px 6px;border:1px solid #c7cddb;border-radius:4px;background:#fff}
+.hide{display:none!important}
+.small{font-size:12px;color:var(--sub)}
+.msg{font-size:13px;color:var(--ok);margin-left:6px}
+section.read{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:4px 18px 12px;margin:20px 0}
+section.read dt{font-weight:700;margin-top:12px}
+section.read dd{margin:2px 0 0;color:var(--sub);font-size:14px}
+footer{padding:20px 0 40px;font-size:12px;color:var(--sub);text-align:center}
+footer a{color:var(--sub)}
+
+.pbox{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:6px 16px 14px;margin-top:16px}
+.pbox h2{margin:10px 0 4px}
+.pbox p{margin:4px 0;font-size:14px}
+.prow{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px}
+.prow select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+.pbtn{font:inherit;font-size:14px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
+.pbtn.main{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.pmsg{color:var(--sub);font-size:13px!important;min-height:1em}
+.pios{font-size:13px;background:#fff6dc;border:1px solid #ecd9a0;padding:8px 12px;border-radius:4px;margin-top:10px}
+.hide{display:none!important}
+</style>
+<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "理想の睡眠時間は？", "acceptedAnswer": {"@type": "Answer", "text": "大人はおおむね7時間前後が目安とされていますが、人によって違います。日中に眠くならない時間を「目標の睡眠時間」に設定してください（6〜9時間で選べます）。"}}, {"@type": "Question", "name": "「今夜の寝る時刻」はどう決めていますか？", "acceptedAnswer": {"@type": "Answer", "text": "明日起きたい時刻から、目標の睡眠時間と寝つくまでの15分を引いています。この1週間の睡眠が目標より2時間以上足りないときは、さらに30分早めを提案します。"}}, {"@type": "Question", "name": "睡眠負債とは？", "acceptedAnswer": {"@type": "Answer", "text": "目標の睡眠時間に足りなかった分の合計です。ここでは直近7日の不足分を足しています。週末に寝だめするより、毎日少しずつ早く寝るほうが体のリズムが崩れにくいと言われています。"}}, {"@type": "Question", "name": "押し忘れたときは？", "acceptedAnswer": {"@type": "Answer", "text": "「記録の一覧」で時刻を直接直すか、「あとから追加」で入れてください。"}}]}</script><!--/FAQ-->
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M38 12a20 20 0 1 0 14 33A16 16 0 0 1 38 12z" fill="#f2d27a"/><circle cx="48" cy="16" r="2.5" fill="#fff"/><circle cx="54" cy="27" r="1.8" fill="#fff"/></svg>
+  <h1>睡眠ログ</h1><span class="d" id="today"></span>
+</div></header>
+
+<main class="wrap">
+  <p class="lead">寝るときに「今から寝る」、起きたら「起きた」を押すだけ。1週間の平均睡眠時間と、起きたい時刻から逆算した今夜の寝る時刻がわかります。</p>
+
+  <div class="tap">
+    <button class="bed" id="bedBtn">今から寝る<small id="bedSub">寝る時刻を記録</small></button>
+    <button class="wake" id="wakeBtn">起きた<small id="wakeSub">起きた時刻を記録</small></button>
+  </div>
+  <div class="status" id="status"></div>
+
+  <div class="card tonight" id="tonight"></div>
+
+<section class="pbox" id="pushBox"><h2>通知</h2><p id="pushState"></p><div class="prow"><label>知らせるのは <select id="pushLead"><option value="15">寝る目安の15分前</option><option value="30" selected>寝る目安の30分前</option><option value="60">寝る目安の1時間前</option></select></label></div><div class="prow"><button class="pbtn main" id="pushOn">通知をオンにする</button><button class="pbtn" id="pushTest">テスト通知</button><button class="pbtn" id="pushOff">オフにする</button></div><p class="pmsg" id="pushMsg"></p><div class="pios hide" id="pushIos"><b>iPhone・iPad の場合</b>：Safari の共有ボタン（□に↑）→「ホーム画面に追加」で追加し、ホーム画面のアイコンから開くと通知をオンにできます（iOS 16.4 以降）。</div></section>
+  <div class="card">
+    <h2>この1週間 <small>直近7日の記録から</small></h2>
+    <div class="stats" id="stats"></div>
+    <p class="note" id="statNote"></p>
+  </div>
+
+  <div class="card tl">
+    <h2>寝ていた時間帯 <small>直近14日（左が夜、右が朝）</small></h2>
+    <div id="timeline"></div>
+  </div>
+
+  <div class="card">
+    <h2>記録の一覧 <small>時刻は直接直せます</small></h2>
+    <table class="log"><thead><tr><th>起きた日</th><th>寝た</th><th>起きた</th><th>睡眠</th><th></th></tr></thead><tbody id="log"></tbody></table>
+    <div class="form">
+      あとから追加：<input type="date" id="fDate"> 寝た <input type="time" id="fBed" value="23:30"> 起きた <input type="time" id="fWake" value="06:30">
+      <button class="btn sm" id="fAdd">追加</button>
+    </div>
+    <div class="form" style="border-top:0;padding-top:0">
+      <button class="btn sm" id="exportBtn">バックアップを保存</button>
+      <label class="btn sm" style="margin:0">バックアップから戻す<input type="file" id="importFile" accept="application/json" class="hide"></label>
+      <span class="msg" id="bkMsg"></span>
+    </div>
+    <p class="small">データはこの端末のブラウザの中だけに保存され、どこにも送信しません。</p>
+  </div>
+
+  <section class="read">
+    <h2 style="margin-top:14px">よくある質問</h2>
+    <dl class="faq">
+      <dt>理想の睡眠時間は？</dt>
+      <dd>大人はおおむね7時間前後が目安とされていますが、人によって違います。日中に眠くならない時間を「目標の睡眠時間」に設定してください（6〜9時間で選べます）。</dd>
+      <dt>「今夜の寝る時刻」はどう決めていますか？</dt>
+      <dd>明日起きたい時刻から、目標の睡眠時間と寝つくまでの15分を引いています。この1週間の睡眠が目標より2時間以上足りないときは、さらに30分早めを提案します。</dd>
+      <dt>睡眠負債とは？</dt>
+      <dd>目標の睡眠時間に足りなかった分の合計です。ここでは直近7日の不足分を足しています。週末に寝だめするより、毎日少しずつ早く寝るほうが体のリズムが崩れにくいと言われています。</dd>
+      <dt>押し忘れたときは？</dt>
+      <dd>「記録の一覧」で時刻を直接直すか、「あとから追加」で入れてください。</dd>
+    </dl>
+  </section>
+</main>
+
+<footer><a href="https://hibitool.com/">日々のツール（hibitool.com）</a> ・ <a href="https://hibitool.com/privacy.html">プライバシーポリシー</a></footer>
+
+<script>
+const KEY="suimin-data";
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c);};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+const WD="日月火水木金土";
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());};
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return Math.floor(m/60)+":"+pad(m%60);};
+const toMin=s=>{const[h,m]=s.split(":").map(Number);return h*60+m;};
+const durTxt=m=>Math.floor(m/60)+"時間"+(m%60?pad(Math.round(m%60))+"分":"");
+// 寝た時刻・起きた時刻 → 睡眠（分）
+const dur=(bed,wake)=>{const d=(toMin(wake)-toMin(bed)+1440)%1440;return d;};
+// 寝た時刻の平均は、夜中0時をまたぐので「正午から何分か」で平均する
+const bedRel=s=>{const m=toMin(s);return m<720?m+1440:m;};
+
+let S={nights:{},pendingBed:null,goal:420,wake:"auto",wakeTime:"06:30"};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v) S=Object.assign(S,v);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+function nowHM(){const n=new Date();return pad(n.getHours())+":"+pad(n.getMinutes());}
+$("bedBtn").onclick=()=>{S.pendingBed=new Date().toISOString();save();$("status").textContent="おやすみなさい。"+nowHM()+" に寝た記録をしました。";render();};
+$("wakeBtn").onclick=()=>{
+  const n=new Date(); let bed=null;
+  if(S.pendingBed){const b=new Date(S.pendingBed);if(n-b<20*3600e3&&n-b>30*60e3) bed=pad(b.getHours())+":"+pad(b.getMinutes());}
+  const k=ymd(today());
+  S.nights[k]={bed:bed||(S.nights[k]&&S.nights[k].bed)||"",wake:nowHM()};
+  S.pendingBed=null; save();
+  $("status").textContent="おはようございます。"+(bed?"睡眠 "+durTxt(dur(bed,nowHM()))+" でした。":"寝た時刻を一覧で入れてください。");
+  render();
+};
+
+function recent(days){const t=today(),out=[];for(let i=0;i<days;i++){const k=ymd(addDays(t,-i));const x=S.nights[k];if(x&&x.bed&&x.wake) out.push({k,...x,d:dur(x.bed,x.wake)});}return out;}
+function usualWake(){
+  if(S.wake==="fixed") return toMin(S.wakeTime);
+  // 直近14日の平日の起きた時刻の平均（なければ設定の時刻）
+  const t=today(); const ws=[];
+  for(let i=0;i<14;i++){const d=addDays(t,-i),x=S.nights[ymd(d)];if(x&&x.wake&&d.getDay()%6!==0) ws.push(toMin(x.wake));}
+  return ws.length>=3?ws.reduce((a,b)=>a+b,0)/ws.length:toMin(S.wakeTime);
+}
+function render(){
+  const t=today(); $("today").textContent=(t.getMonth()+1)+"月"+t.getDate()+"日（"+WD[t.getDay()]+"）";
+  const pend=S.pendingBed?new Date(S.pendingBed):null;
+  $("bedBtn").classList.toggle("dim",!!pend&&(new Date()-pend)<12*3600e3);
+  $("bedSub").textContent=pend&&(new Date()-pend)<20*3600e3?pad(pend.getHours())+":"+pad(pend.getMinutes())+" に記録ずみ":"寝る時刻を記録";
+  const tk=S.nights[ymd(t)]; $("wakeSub").textContent=tk&&tk.wake?"今朝 "+tk.wake+" に記録ずみ":"起きた時刻を記録";
+  // 1週間
+  const r=recent(7);
+  if(r.length){
+    const avg=r.reduce((s,x)=>s+x.d,0)/r.length;
+    const bedAvg=r.reduce((s,x)=>s+bedRel(x.bed),0)/r.length;
+    const wakeAvg=r.reduce((s,x)=>s+toMin(x.wake),0)/r.length;
+    const debt=r.reduce((s,x)=>s+Math.max(0,S.goal-x.d),0);
+    const sd=Math.sqrt(r.reduce((s,x)=>s+Math.pow(bedRel(x.bed)-bedAvg,2),0)/r.length);
+    $("stats").innerHTML='<div>平均睡眠<b class="'+(avg>=S.goal-15?"ok":"ng")+'">'+durTxt(avg)+'</b></div><div>平均の寝た時刻<b>'+hm(bedAvg)+'</b></div><div>平均の起きた時刻<b>'+hm(wakeAvg)+'</b></div><div>睡眠負債（7日）<b class="'+(debt>=120?"ng":"ok")+'">'+(debt?durTxt(debt):"なし")+'</b></div>';
+    const notes=[r.length+"日分の記録から計算しています。"];
+    if(sd>=60) notes.push("寝る時刻のばらつきが大きめです（±"+Math.round(sd)+"分）。毎日同じ時刻に寝ると、寝つきと目覚めが良くなりやすくなります。");
+    else if(r.length>=5) notes.push("寝る時刻がそろっています（±"+Math.round(sd)+"分）。この調子で。");
+    $("statNote").textContent=notes.join(" ");
+  }else{
+    $("stats").innerHTML='<div>平均睡眠<b>—</b></div><div>平均の寝た時刻<b>—</b></div><div>平均の起きた時刻<b>—</b></div><div>睡眠負債<b>—</b></div>';
+    $("statNote").textContent="「今から寝る」「起きた」を押すと、ここに1週間の平均が出ます。";
+  }
+  // 今夜の目安
+  const wk=usualWake(), r7=recent(7), debt=r7.reduce((s,x)=>s+Math.max(0,S.goal-x.d),0);
+  const extra=debt>=120?30:0;
+  const bedT=wk-S.goal-15-extra;
+  window.TONIGHT={bed:bedT,wake:wk,goal:S.goal}; if(window.pushSync) setTimeout(pushSync,0);
+  $("tonight").innerHTML='<h2 style="color:#fff">今夜の目安</h2><div class="big">'+hm(bedT)+' までに布団へ</div>'+
+    '<p>明日 '+hm(wk)+' に起きて '+durTxt(S.goal)+' 眠るために、寝つくまでの15分を見込んでいます。'+(extra?'この1週間は '+durTxt(debt)+' 足りていないので、30分早めにしています。':'')+'</p>'+
+    '<div class="row"><label>目標の睡眠 <select id="goal">'+[360,390,420,450,480,510,540].map(v=>'<option value="'+v+'"'+(v===S.goal?" selected":"")+'>'+durTxt(v)+'</option>').join("")+'</select></label>'+
+    '<label>起きる時刻 <select id="wakeMode"><option value="auto"'+(S.wake==="auto"?" selected":"")+'>記録から自動（平日の平均）</option><option value="fixed"'+(S.wake==="fixed"?" selected":"")+'>決めた時刻</option></select></label>'+
+    '<input type="time" id="wakeTime" value="'+S.wakeTime+'"'+(S.wake==="auto"&&recent(14).length>=3?' class="hide"':'')+'></div>';
+  $("goal").onchange=e=>{S.goal=+e.target.value;save();render();};
+  $("wakeMode").onchange=e=>{S.wake=e.target.value;save();render();};
+  $("wakeTime").onchange=e=>{S.wakeTime=e.target.value;save();render();};
+  renderTimeline(); renderLog();
+}
+function renderTimeline(){
+  // 20時〜12時（16時間）の帯に、寝ていた時間を描く
+  const t=today(), W=640, rowH=22, L=70, R=10, top=22, n=14;
+  const x=m=>{let v=m<720?m+1440:m;return L+(v-1200)/(16*60)*(W-L-R);};
+  let g="";
+  for(let h=20;h<=36;h+=2){const xx=L+(h*60-1200)/(16*60)*(W-L-R);g+='<line x1="'+xx+'" x2="'+xx+'" y1="'+top+'" y2="'+(top+n*rowH)+'" stroke="#e3e6ee"/><text x="'+xx+'" y="14" text-anchor="middle" font-size="11" fill="#5d6478">'+(h%24)+'時</text>';}
+  for(let i=0;i<n;i++){
+    const d=addDays(t,-i), k=ymd(d), v=S.nights[k], y=top+i*rowH;
+    g+='<text x="4" y="'+(y+15)+'" font-size="12" fill="'+(d.getDay()===0?"#c0503a":d.getDay()===6?"#2f6b9a":"#1b2235")+'">'+(d.getMonth()+1)+'/'+d.getDate()+'（'+WD[d.getDay()]+'）</text>';
+    if(v&&v.bed&&v.wake){
+      const x1=x(toMin(v.bed)), x2=x(toMin(v.wake)), dd=dur(v.bed,v.wake);
+      if(x2>x1) g+='<rect x="'+x1+'" y="'+(y+4)+'" width="'+(x2-x1)+'" height="'+(rowH-8)+'" rx="3" fill="'+(dd>=S.goal-15?"#5a6fb0":"#c98a6a")+'"/><text x="'+(x2+4)+'" y="'+(y+15)+'" font-size="11" fill="#5d6478">'+durTxt(dd)+'</text>';
+    }
+  }
+  $("timeline").innerHTML='<svg viewBox="0 0 '+W+' '+(top+n*rowH+4)+'">'+g+'</svg><p class="small">青は目標どおり、オレンジは目標より短い日です。</p>';
+}
+function renderLog(){
+  const keys=Object.keys(S.nights).sort().reverse().slice(0,30);
+  $("log").innerHTML=keys.length?keys.map(k=>{const v=S.nights[k],d=parse(k);
+    return '<tr><td>'+(d.getMonth()+1)+'/'+d.getDate()+'（'+WD[d.getDay()]+'）</td><td><input type="time" data-k="'+k+'" data-f="bed" value="'+(v.bed||"")+'"></td><td><input type="time" data-k="'+k+'" data-f="wake" value="'+(v.wake||"")+'"></td><td class="dur">'+(v.bed&&v.wake?durTxt(dur(v.bed,v.wake)):"—")+'</td><td><button class="btn link" data-del="'+k+'">削除</button></td></tr>';}).join(""):'<tr><td colspan="5" class="small">まだ記録がありません。</td></tr>';
+}
+$("log").addEventListener("change",e=>{const el=e.target;if(!el.dataset.k)return;S.nights[el.dataset.k][el.dataset.f]=el.value;save();render();});
+$("log").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;delete S.nights[b.dataset.del];save();render();});
+$("fDate").value=ymd(today());
+$("fAdd").onclick=()=>{const k=$("fDate").value;if(!k)return;S.nights[k]={bed:$("fBed").value,wake:$("fWake").value};save();render();};
+
+$("exportBtn").onclick=()=>{const b=new Blob([JSON.stringify({app:"suimin",v:1,data:S},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="suimin-backup-"+ymd(today())+".json";document.body.appendChild(a);a.click();a.remove();$("bkMsg").textContent="保存しました";};
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=="suimin"||!j.data)throw 0;S=Object.assign({nights:{},pendingBed:null,goal:420,wake:"auto",wakeTime:"06:30"},j.data);save();render();$("bkMsg").textContent="戻しました";}catch(_){$("bkMsg").textContent="このファイルは読み込めませんでした";}e.target.value="";};
+
+render();
+// 日付が変わったときだけ描き直す（入力中の欄が戻らないように）
+render.k=ymd(new Date());
+setInterval(()=>{const k=ymd(new Date());if(k!==render.k){render.k=k;render();}},60000);
+
+/* 通知の設定（共通部品 push-client.js が使う） */
+const PUSH_APP="suimin";
+try{const v=localStorage.getItem("suimin-push-lead");if(v&&[...$("pushLead").options].some(o=>o.value===v))$("pushLead").value=v;}catch(e){}
+// 送るのは今夜の目安の時刻だけ（睡眠の記録は送らない）
+function pushPayload(){const T=window.TONIGHT||{bed:0,wake:0,goal:S.goal};const m=((T.bed-(+$("pushLead").value))%1440+1440)%1440;return {minute:m,settings:{minute:m,bed:hm(T.bed),wake:hm(T.wake),goal:durTxt(T.goal)}};}
+function pushDesc(){const T=window.TONIGHT||{bed:0};const m=((T.bed-(+$("pushLead").value))%1440+1440)%1440;return "毎晩 "+hm(m)+" ごろに「そろそろ寝る準備を："+hm(T.bed)+" までに布団へ」とお知らせします（時刻は記録に合わせて自動で変わります）。";}
+function pushReady(){return "";}
+$("pushLead").onchange=()=>{try{localStorage.setItem("suimin-push-lead",$("pushLead").value);}catch(e){}pushSync();};
+</script>
+<script src="push-client.js"></script>
+</body>
+</html>
