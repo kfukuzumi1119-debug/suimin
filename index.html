@@ -65,6 +65,7 @@ h2 small{font-size:12px;color:var(--sub);font-weight:500}
 .stats b{display:block;font-size:22px;color:var(--ink);line-height:1.3}
 .stats b.ng{color:var(--ng)} .stats b.ok{color:var(--ok)}
 @media (max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+.tip h2{font-size:16px;margin:0 0 4px}.tip .tt{font-weight:900;font-size:17px;color:var(--navy);margin:2px 0}.tip p{margin:2px 0 0;font-size:14px;line-height:1.7}.tip .tk{font-size:12px;color:var(--sub);font-weight:500}.tip .tr{display:flex;gap:12px;align-items:center;margin-top:8px;font-size:13px}.tip .tr a{color:var(--navy)}
 .note{font-size:13px;color:var(--sub);margin:8px 0 0}
 .tl svg{width:100%;height:auto;display:block}
 .log{width:100%;border-collapse:collapse;font-size:14px}
@@ -112,6 +113,7 @@ footer a{color:var(--sub)}
   <div class="status" id="status"></div>
 
   <div class="card tonight" id="tonight"></div>
+  <div class="card tip hide" id="tip"></div>
 
 <section class="pbox" id="pushBox"><h2>通知</h2><p id="pushState"></p><div class="prow"><label>知らせるのは <select id="pushLead"><option value="15">寝る目安の15分前</option><option value="30" selected>寝る目安の30分前</option><option value="60">寝る目安の1時間前</option></select></label></div><div class="prow"><button class="pbtn main" id="pushOn">通知をオンにする</button><button class="pbtn" id="pushTest">テスト通知</button><button class="pbtn" id="pushOff">オフにする</button></div><p class="pmsg" id="pushMsg"></p><div class="pios hide" id="pushIos"><b>iPhone・iPad の場合</b>：Safari の共有ボタン（□に↑）→「ホーム画面に追加」で追加し、ホーム画面のアイコンから開くと通知をオンにできます（iOS 16.4 以降）。</div></section>
   <div class="card">
@@ -280,6 +282,22 @@ function pushReady(){return "";}
 $("pushLead").onchange=()=>{try{localStorage.setItem("suimin-push-lead",$("pushLead").value);}catch(e){}pushSync();};
 </script>
 <script src="push-client.js"></script>
-<p id="morelinks" style="text-align:center;margin:8px 16px 28px;font-size:14px"><a href="jikoku/">何時に寝ればいい？寝る時刻の早見表</a> ・ <a href="https://hibitool.com/">日々のツール</a></p>
+<script>
+// 今日の豆知識（TIPS は公開時に tips.json から入る）
+const TIPS=[["asa", "起きたらまずカーテンを開ける", "朝の光を浴びると体内時計がリセットされ、その約14〜16時間後に自然な眠気が来やすくなります。曇りや雨の日でも、室内の照明よりずっと明るい光が入ります。"], ["asa", "起きる時刻を毎日そろえる", "寝る時刻より「起きる時刻」をそろえるほうが、体内時計は整いやすくなります。休日も平日との差を1〜2時間以内にするのが目安です。"], ["asa", "朝ごはんを食べる", "朝食は、光と並んで体内時計を合わせる合図になります。少しでも口に入れると、体が「1日が始まった」と切り替わりやすくなります。"], ["asa", "二度寝は短めに", "目覚ましを何度も止めて浅い眠りをくり返すと、かえって頭がぼんやりしやすくなります。起きる時刻は「本当に起きる時刻」に1回だけ合わせるのがおすすめです。"], ["asa", "朝のうちに体を動かす", "通勤で一駅歩く、ベランダで伸びをするなど、朝の軽い活動も目を覚ます助けになります。外を歩けば光も一緒に浴びられます。"], ["hiru", "昼寝は15時までに20分以内", "短い昼寝は午後の眠気をすっきりさせますが、長く深く眠ると夜の寝つきが悪くなります。15時より前、20分ほどにとどめるのが目安です。"], ["hiru", "昼寝の前にコーヒーを飲む", "カフェインが効き始めるまで20〜30分ほどかかるので、飲んでから短い昼寝をすると、起きるころにちょうど目が覚めやすいと言われます。"], ["hiru", "日中に体を動かす", "日中によく体を動かした日は、夜の眠りが深くなりやすくなります。ウォーキングなど、息が少しはずむくらいの運動が続けやすい目安です。"], ["hiru", "激しい運動は寝る3時間前まで", "寝る直前の激しい運動は体と頭を興奮させ、寝つきを悪くします。夜に運動するなら早めの時間に、寝る前はストレッチ程度にしておきましょう。"], ["hiru", "夕方の居眠りに気をつける", "帰りの電車やソファでのうたた寝は、夜の眠気を先に使ってしまいます。夕方に眠くなったら、立って体を動かすとやりすごしやすくなります。"], ["nomu", "カフェインは寝る4〜6時間前まで", "カフェインの目を覚ます働きは数時間続きます。コーヒー・紅茶・緑茶・エナジードリンクは夕方以降は控えめにすると寝つきが楽になります。"], ["nomu", "お茶やチョコにもカフェイン", "緑茶・ほうじ茶・烏龍茶・コーラ・チョコレートにもカフェインが入っています。夜は麦茶やカフェインレスの飲み物に切り替えるのがおすすめです。"], ["nomu", "寝酒は眠りを浅くする", "お酒は寝つきをよくするように感じますが、夜中に目が覚めやすくなり、眠りが浅くなります。トイレも近くなるので、寝るためのお酒は避けましょう。"], ["nomu", "夕食は寝る3時間前までに", "食べてすぐ寝ると、胃腸が働き続けて眠りが浅くなりがちです。遅くなる日は、消化のよいものを少なめにしましょう。"], ["nomu", "寝る前の水分はコップ1杯ほど", "寝ている間も汗で水分は失われるので、少しの水分は大切です。ただ、たくさん飲むと夜中にトイレで起きやすくなります。"], ["nomu", "たばこのニコチンも目を覚ます", "ニコチンには目を覚ます作用があり、寝る前の一服は寝つきを悪くします。吸う人は、寝る前の1時間は控えるのが目安です。"], ["mae", "お風呂は寝る1〜2時間前に", "ぬるめ（38〜40度くらい）のお湯につかると、上がったあと体の深い部分の温度が下がるときに眠気が来やすくなります。熱すぎるお湯は目が覚めてしまいます。"], ["mae", "寝る1時間前から照明を落とす", "明るい光、とくに青白い光は眠りのホルモン（メラトニン）を減らします。夜は暖色の照明にして、少し暗めにすると眠る準備が進みます。"], ["mae", "スマホは寝る前に手放す", "画面の光に加えて、SNSや動画の内容が頭を興奮させます。寝る30分〜1時間前には置いて、充電は布団から手の届かない所でするのがおすすめです。"], ["mae", "眠くなってから布団に入る", "眠くないのに早く布団に入ると、「布団＝眠れない場所」と覚えてしまいます。眠気を感じてから入るほうが寝つきは早くなります。"], ["mae", "眠れないときは一度起きる", "布団に入って20分ほどたっても眠れないときは、いったん出て、暗めの明かりで静かに過ごし、眠くなってから戻りましょう。時計は見ないほうが落ち着きます。"], ["mae", "寝る前の習慣を決める", "歯みがき・ストレッチ・読書など、毎晩同じ順番でくり返すと、体が「これから眠る」と覚えて切り替えやすくなります。"], ["mae", "考えごとは紙に書き出す", "明日の予定や心配ごとが頭をめぐって眠れないときは、寝る前に紙に書き出しておくと、頭から手放しやすくなります。"], ["mae", "ゆっくり長く息をはく", "4秒で吸って、6〜8秒かけてゆっくりはく呼吸をくり返すと、体がリラックスしやすくなります。布団の中でもできます。"], ["heya", "寝室は暗く", "小さな明かりでも眠りを浅くすることがあります。遮光カーテンを使う、待機ランプを隠すなど、なるべく暗くしましょう。真っ暗が不安なら足元だけの小さな明かりに。"], ["heya", "寝室の温度と湿度", "暑すぎても寒すぎても目が覚めやすくなります。夏は26度前後、冬は16〜20度前後、湿度は40〜60％くらいがひとつの目安です。エアコンのタイマーより、一晩つけっぱなしのほうが眠りが続きやすいこともあります。"], ["heya", "音が気になるときは", "外の車の音などが気になるときは、耳栓や、扇風機のような一定の音で気にならなくする方法があります。"], ["heya", "布団は眠るためだけに", "布団の中でスマホ・テレビ・仕事をすると、布団が「起きている場所」になってしまいます。眠る以外のことは、なるべく布団の外でしましょう。"], ["heya", "枕の高さを見直す", "あお向けで寝たとき、首と布団のすき間が自然に埋まり、顔がやや下を向くくらいが目安です。首や肩がこる、いびきが増えたときは見直してみましょう。"], ["heya", "時計を見えない向きに", "夜中に時計を見ると「あと何時間しか眠れない」と焦ってしまいます。目覚まし時計は、顔から見えない向きに置くのがおすすめです。"], ["kyujitsu", "寝だめは2時間までに", "休日に平日より何時間も遅く起きると、体内時計がずれて月曜の朝がつらくなります（「社会的時差ぼけ」と呼ばれます）。いつもより1〜2時間遅いくらいまでにしましょう。"], ["kyujitsu", "足りない分は早寝で取り戻す", "睡眠不足は、朝遅くまで寝るより、夜少し早めに寝て取り戻すほうがリズムが崩れにくくなります。"], ["kyujitsu", "日曜の夜こそいつも通りに", "休み明けの前夜に夜ふかしすると、1週間のスタートがつらくなります。日曜の夜は、平日と同じ時刻に布団へ入るのがおすすめです。"], ["kyujitsu", "眠れない日が続いたら相談を", "眠れない、日中ひどく眠い、大きないびきや呼吸が止まると言われた、などが続くときは、病気がかくれていることもあります。内科や睡眠外来などに相談しましょう。"], ["kyujitsu", "記録すると自分のリズムがわかる", "寝た時刻・起きた時刻を1〜2週間つけると、平日と休日の差や、自分に必要な睡眠時間が見えてきます。日中に眠くならない長さが、あなたに合った睡眠時間です。"]];
+const TIPK={asa:"朝",hiru:"日中",nomu:"食事・飲み物",mae:"寝る前",heya:"寝室",kyujitsu:"休日・その他"};
+(function(){
+  if(!TIPS.length) return;
+  const d=new Date(), day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+  let i=(day*7)%TIPS.length;  // 7をかけてジャンルが日ごとに入れ替わるように
+  const el=document.getElementById("tip"); el.classList.remove("hide");
+  const show=()=>{const t=TIPS[i];
+    el.innerHTML='<h2>今日の豆知識 <span class="tk">'+TIPK[t[0]]+'</span></h2><div class="tt">'+t[1]+'</div><p>'+t[2]+'</p>'+
+      '<div class="tr"><button class="btn sm" id="tipNext">ほかの豆知識</button><a href="mame/">眠りの質を上げるコツ（全'+TIPS.length+'個）</a></div>';
+    document.getElementById("tipNext").onclick=()=>{i=(i+1)%TIPS.length;show();};};
+  show();
+})();
+</script>
+<p id="morelinks" style="text-align:center;margin:8px 16px 28px;font-size:14px"><a href="mame/">眠りの質を上げるコツ</a> ・ <a href="jikoku/">何時に寝ればいい？寝る時刻の早見表</a> ・ <a href="https://hibitool.com/">日々のツール</a></p>
 </body>
 </html>
