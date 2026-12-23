@@ -95,8 +95,9 @@ footer a{color:var(--sub)}
 .pios{font-size:13px;background:#fff6dc;border:1px solid #ecd9a0;padding:8px 12px;border-radius:4px;margin-top:10px}
 .hide{display:none!important}
 </style>
-<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "理想の睡眠時間は？", "acceptedAnswer": {"@type": "Answer", "text": "大人はおおむね7時間前後が目安とされていますが、人によって違います。日中に眠くならない時間を「目標の睡眠時間」に設定してください（6〜9時間で選べます）。"}}, {"@type": "Question", "name": "「今夜の寝る時刻」はどう決めていますか？", "acceptedAnswer": {"@type": "Answer", "text": "明日起きたい時刻から、目標の睡眠時間と寝つくまでの15分を引いています。この1週間の睡眠が目標より2時間以上足りないときは、さらに30分早めを提案します。"}}, {"@type": "Question", "name": "睡眠負債とは？", "acceptedAnswer": {"@type": "Answer", "text": "目標の睡眠時間に足りなかった分の合計です。ここでは直近7日の不足分を足しています。週末に寝だめするより、毎日少しずつ早く寝るほうが体のリズムが崩れにくいと言われています。"}}, {"@type": "Question", "name": "押し忘れたときは？", "acceptedAnswer": {"@type": "Answer", "text": "「記録の一覧」で時刻を直接直すか、「あとから追加」で入れてください。"}}]}</script><!--/FAQ-->
+<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "理想の睡眠時間は？", "acceptedAnswer": {"@type": "Answer", "text": "大人はおおむね7時間前後が目安とされていますが、人によって違います。日中に眠くならない時間を「目標の睡眠時間」に設定してください（6〜9時間で選べます）。"}}, {"@type": "Question", "name": "「今夜の寝る時刻」はどう決めていますか？", "acceptedAnswer": {"@type": "Answer", "text": "明日起きたい時刻から、目標の睡眠時間と寝つくまでの15分を引いています。この1週間の睡眠が目標より2時間以上足りないときは、さらに30分早めを提案します。"}}, {"@type": "Question", "name": "睡眠負債とは？", "acceptedAnswer": {"@type": "Answer", "text": "目標の睡眠時間に足りなかった分の合計です。ここでは直近7日の不足分を足しています。週末に寝だめするより、毎日少しずつ早く寝るほうが体のリズムが崩れにくいと言われています。"}}, {"@type": "Question", "name": "押し忘れたときは？", "acceptedAnswer": {"@type": "Answer", "text": "「記録の一覧」で時刻を直接直すか、「あとから追加」で入れてください。"}}, {"@type": "Question", "name": "夜中に目が覚めた時間も入れたほうがいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "入れなくてかまいません。「今から寝る」から「起きた」までの長さで計算しているので、毎日同じやり方で記録すれば、長い短いの変化は分かります。"}}, {"@type": "Question", "name": "昼寝も記録できますか？", "acceptedAnswer": {"@type": "Answer", "text": "30分から20時間までの記録が対象です。短い昼寝は残らないので、夜の睡眠を付ける道具として使ってください。"}}, {"@type": "Question", "name": "病気かどうか分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "分かりません。医療の道具ではなく、自分の記録を見返すためのページです。十分寝ているのに昼の強い眠気が続くときや、いびき・息の止まりを指摘されたときは、医療機関に相談してください。"}}]}</script><!--/FAQ-->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "睡眠ログ", "url": "https://suimin.hibitool.com/", "description": "「今から寝る」「起きた」をタップするだけで睡眠を記録。直近1週間の平均睡眠時間・寝る時刻・起きる時刻・睡眠負債と、起きたい時刻から逆算した「今夜は何時までに寝るか」がわかります。アプリ不要・無料、データはこの端末の中だけ。", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+<style>.tsukaikata ol,.tsukaikata ul{margin:4px 0 14px;padding-left:1.5em}.tsukaikata li{margin:5px 0;line-height:1.75}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -143,7 +144,20 @@ footer a{color:var(--sub)}
     <p class="small">データはこの端末のブラウザの中だけに保存され、どこにも送信しません。</p>
   </div>
 
-  <section class="read">
+  <section class="tsukaikata read">
+    <h2 style="margin-top:14px">睡眠ログの使い方</h2>
+    <ol>
+      <li>目標の睡眠時間を、6〜9時間のあいだで選びます。</li>
+      <li>布団に入るときに「今から寝る」、起きたら「起きた」を押します。</li>
+      <li>数日たまると、この1週間の平均と、足りない時間の合計（睡眠負債）が出ます。</li>
+      <li>夕方か夜に「今夜の寝る時刻」を見て、そこから逆算して風呂や片づけを終わらせます。</li>
+    </ol>
+    <h2>こんなときに便利</h2>
+    <ul>
+      <li><b>つい夜ふかしする人</b>：たとえば6時30分に起きたい日に7時間眠るなら、寝る時刻は23時15分と出ます。「早く寝よう」より、時刻で決まっているほうが動画を止めやすくなります。寝る15〜60分前に知らせる通知もあります。</li>
+      <li><b>忙しい週のあと</b>：足りない時間が2時間以上たまると、寝る時刻が30分早く出ます。休日に長く寝て取り戻すより、平日の夜に少しずつ返す使い方です。</li>
+      <li><b>昼に眠い理由を知りたいとき</b>：14日分の帯グラフで、寝る時刻のばらつきが見えます。同じ7時間でも、日によって寝る時刻が1時間以上ずれているなら、そこから直してみる手があります。</li>
+    </ul>
     <h2 style="margin-top:14px">よくある質問</h2>
     <dl class="faq">
       <dt>理想の睡眠時間は？</dt>
@@ -154,6 +168,12 @@ footer a{color:var(--sub)}
       <dd>目標の睡眠時間に足りなかった分の合計です。ここでは直近7日の不足分を足しています。週末に寝だめするより、毎日少しずつ早く寝るほうが体のリズムが崩れにくいと言われています。</dd>
       <dt>押し忘れたときは？</dt>
       <dd>「記録の一覧」で時刻を直接直すか、「あとから追加」で入れてください。</dd>
+      <dt>夜中に目が覚めた時間も入れたほうがいいですか？</dt>
+      <dd>入れなくてかまいません。「今から寝る」から「起きた」までの長さで計算しているので、毎日同じやり方で記録すれば、長い短いの変化は分かります。</dd>
+      <dt>昼寝も記録できますか？</dt>
+      <dd>30分から20時間までの記録が対象です。短い昼寝は残らないので、夜の睡眠を付ける道具として使ってください。</dd>
+      <dt>病気かどうか分かりますか？</dt>
+      <dd>分かりません。医療の道具ではなく、自分の記録を見返すためのページです。十分寝ているのに昼の強い眠気が続くときや、いびき・息の止まりを指摘されたときは、医療機関に相談してください。</dd>
     </dl>
   </section>
 </main>
